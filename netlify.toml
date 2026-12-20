@@ -1,0 +1,4 @@
+# Netlify reads this file: the public site is the "site" folder.
+[build]
+  publish = "site"
+  command = ""
