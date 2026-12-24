@@ -312,7 +312,7 @@ function sceneNumbers(ctx, u) {
   S(ctx, () => {
     const nx = 1415, k = seg(u, 55.8, 56.8, E.outQuint);
     ctx.translate((cx - 0) * suck, cy * suck); ctx.scale(1 - suck, 1 - suck); ctx.translate((1 - k) * -700 * 0, (1 - k) * 700);
-    roll(ctx, [[56, '6'], [57.4, '24'], [58.0, '96'], [58.7, '+300'], [60, '+500']], u, nx, 560, F9(270), C.white);
+    roll(ctx, [[56, '6'], [57.4, '24'], [58.0, '96'], [58.7, '+1000'], [60, '750']], u, nx, 560, F9(270), C.white);
     const a = 'مشروع منجز', b = 'شريك نجاح', q = seg(u, 60, 60.5, E.inOutCubic);
     S(ctx, () => { ctx.beginPath(); ctx.rect(960, 610, 940, 160); ctx.clip(); T(ctx, a, nx, 712 + q * 170, F9(98), C.gold); T(ctx, b, nx, 712 - (1 - q) * 170, F9(98), C.gold); });
   });
@@ -472,7 +472,7 @@ const HITS = [
   ...[0, 1, 2, 3, 4].map((i) => [+(44 + i * 0.6).toFixed(2), 'card ' + i, i === 4 ? 'thud+bell' : 'tok', { pitch: ['D5', 'F5', 'A5', 'C6', 'D6'][i] }]), [47.8, 'expand', 'whoosh', { len: 0.5 }],
   [48, 'timeline', 'impact', { gain: 0.5 }], ...[0, 1, 2, 3, 4, 5].map((i) => [48.5 + i * 0.14, 'layer ' + i, 'tick']),
   ...LAYERS.map((l, i) => { let v = 49.3; while (v < 55 && clamp(0.02 + 0.98 * E.inOutSine(0) + 0.98 * ((t) => 0.35 * t + 0.65 * E.inOutSine(t))(prog(v, 49.3, 54.6))) < l[1]) v += 0.02; return [+v.toFixed(2), 'service ' + i, 'tok', { pitch: ['D5', 'E5', 'F5', 'A5', 'C6', 'D6'][i] }]; }),
-  [55.5, 'layers out', 'whoosh', { len: 0.5 }], [56.1, 'six works', 'pop', { pitch: 'D5' }], [57.4, 'split', 'click+pop', { pitch: 'F5' }], [58, 'roll', 'tick'], [58.7, '300', 'thud+bell', { pitch: 'A5' }], [60, '500', 'thud+bell', { pitch: 'D6' }], [60.6, 'flip wave', 'whoosh', { len: 0.6, gain: 0.2 }],
+  [55.5, 'layers out', 'whoosh', { len: 0.5 }], [56.1, 'six works', 'pop', { pitch: 'D5' }], [57.4, 'split', 'click+pop', { pitch: 'F5' }], [58, 'roll', 'tick'], [58.7, '1000', 'thud+bell', { pitch: 'A5' }], [60, '750', 'thud+bell', { pitch: 'D6' }], [60.6, 'flip wave', 'whoosh', { len: 0.6, gain: 0.2 }],
   [63.5, 'suck', 'whoosh', { len: 0.5, from: 2600, to: 400 }], [64, 'have', 'impact', { gain: 0.6 }], [64.5, 'an idea', 'thud'], [66, 'design', 'pop', { pitch: 'A5' }], [66.8, 'ink', 'whoosh', { len: 0.5, gain: 0.2 }], [67.6, 'move', 'boing'], [68.35, 'swing', 'whoosh', { len: 0.4, gain: 0.18 }], [69.3, 'launch', 'thud'], [70.3, 'go', 'whoosh', { len: 0.7, from: 400, to: 5000 }],
   [70.95, 'dot lands', 'thud+pop', { pitch: 'D5' }], [71.45, 'hill and mark rise', 'whoosh', { len: 0.7, from: 300, to: 4200 }], [72, 'mark peaks', 'impact'], [72.15, 'streaks', 'whoosh', { len: 0.5, from: 5000, to: 900, gain: 0.18 }],
   ...[0, 1, 2, 3, 4, 5].map((i) => [+(71.95 + i * 0.14).toFixed(2), 'letters ' + i, 'tick', { gain: 0.25 }]), [73.2, 'mark settles', 'thud', { gain: 0.25 }], [73.4, 'play', 'pop+bell', { pitch: 'A5' }],
