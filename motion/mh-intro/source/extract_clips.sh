@@ -39,6 +39,7 @@ x auc motion-auctions 70.7 1.6 $F
 x a1 motion-auctions 4.4 1.6 crop=976:596:166:42
 x a2 motion-auctions 46.9 1.6 crop=976:596:166:42
 x a3 motion-auctions 50.9 1.6 crop=976:596:166:42
+x city motion-road-lanes 37.1 3.2 $F
 # Flexe film: the 1080x1920 original is not in this repository; pass its path as FLEXE=...
 y() { mkdir -p "$O/$1"; ffmpeg -v error -y -ss "$2" -t 2.2 -i "$FLEXE" -vf "fps=30,scale=608:1080:flags=lanczos" -q:v 2 "$O/$1/%03d.jpg"; }
 if [ -n "$FLEXE" ]; then y f1 0.55; y f2 6.75; y f3 12.1; y f4 20.9; y f5 23.4; fi

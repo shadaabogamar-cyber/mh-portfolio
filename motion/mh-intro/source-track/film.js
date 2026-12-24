@@ -38,7 +38,7 @@ const toU = hermite(MAP.map((p) => p[1]), MAP.map((p) => p[0])), U = (t) => toU(
 const toBeat = (u) => { let a = -8, b = 76.5; for (let i = 0; i < 40; i++) { const c = (a + b) / 2; if (toU(c) < u) a = c; else b = c; } return a + 8; };
 const BPM = 128, SPB = 60 / BPM, SH = 20; // SH: scenes after the works were written 20 beats earlier
 const CLIPS = { // name: [u0, u1, first frame, speed, frames]
-  mahmoud: [19.3, 22.8, 14, 1.9, 96], idea: [22, 24.8, 4, 2.0, 78], auc: [24, 28.8, 0, 1.1, 48], a1: [25.6, 28.8, 0, 1.1, 48], a2: [25.6, 28.8, 0, 1.1, 48], a3: [25.6, 28.8, 6, 1.1, 48],
+  city: [19.3, 22.8, 0, 1.75, 96], idea: [22, 24.8, 4, 2.0, 78], auc: [24, 28.8, 0, 1.1, 48], a1: [25.6, 28.8, 0, 1.1, 48], a2: [25.6, 28.8, 0, 1.1, 48], a3: [25.6, 28.8, 6, 1.1, 48],
   f1: [35.6, 41.2, 2, 1.2, 66], f2: [35.6, 41.2, 2, 1.2, 66], f3: [35.6, 41.2, -4, 1.2, 66], f4: [35.6, 41.2, -27, 1.2, 66], f5: [35.6, 41.2, -28, 1.2, 66],
   // the rest are in local beats: see LAG
   driver: [24, 26.8, 0, 1.5, 79], ramadan: [26, 30.6, 4, 2.0, 78],
@@ -50,7 +50,7 @@ const CLIPS = { // name: [u0, u1, first frame, speed, frames]
 const WALL = [['w1', 'w4', 'w7', 'w10', 'w14'], ['w2', 'w5', 'w8', 'w11', 'w13'], ['w3', 'w6', 'w9', 'w12', 'w15']];
 const wallAt = (c, k) => 39 + c * 0.5 + k * 1.5;
 WALL.forEach((col, c) => col.forEach((n, k) => { CLIPS[n] = [k ? wallAt(c, k) : 38.7, k === 4 ? 48.2 : wallAt(c, k + 1) + 0.5, 0, k ? 1 : 0.75, k === 4 ? 57 : 30]; }));
-const LAG = (n) => (/^(mahmoud|idea|auc|a\d|f\d)$/.test(n) ? 0 : /^(driver|ramadan|q\d)$/.test(n) ? 4 : 8);
+const LAG = (n) => (/^(city|idea|auc|a\d|f\d)$/.test(n) ? 0 : /^(driver|ramadan|q\d)$/.test(n) ? 4 : 8);
 const cache = new Map();
 const cidx = (n, u) => { const [a, , f0, sp, len] = CLIPS[n]; return clamp(Math.floor(f0 + (u - a) * SPB * 30 * sp), 0, len - 1); };
 async function load(n, i) {
@@ -109,7 +109,7 @@ function sceneFlight(ctx, u) {
   const cam = camera(u);
   const fly = cells.map((c, i) => [c[0] * CELL, c[1] * CELL, c[4] * (0.5 - 0.5 * Math.cos(Math.PI * 2 * clamp((u - c[2]) / c[3]))), idOf(c[0], c[1])]);
   ctx.drawImage(mosaic({ ...cam, lift: 1, fly, foc: FOC, cell: CELL }), 0, 0);
-  if (u > 19.4) cutIn(ctx, 'mahmoud', u, 19.5, (p) => { ctx.beginPath(); ctx.arc(cx, cy, 1200 * p, 0, 7); }, '#0AA58B');
+  if (u > 19.4) cutIn(ctx, 'city', u, 19.5, (p) => { ctx.beginPath(); ctx.arc(cx, cy, 1200 * p, 0, 7); }, '#0AA58B');
 }
 
 // ------------------------------------------------------------ S3 real works, each cut shaped by the brand   u 20..36
@@ -125,7 +125,7 @@ const circle = (x, y) => (p) => { ctx2d.beginPath(); ctx2d.arc(x, y, 1250 * p, 0
 let ctx2d;
 function sceneWorks(ctx, u) {
   ctx2d = ctx;
-  if (u < 22.8) cutIn(ctx, 'mahmoud', u, 19.5, circle(cx, cy), '#0AA58B');
+  if (u < 22.8) cutIn(ctx, 'city', u, 19.5, circle(cx, cy), '#0AA58B');
   if (u > 21.8 && u < 24.8) cutIn(ctx, 'idea', u, 22, (p) => { // play triangle
     const r = 2700 * p; ctx.beginPath(); for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + (1 - p) * 0.9; ctx[i ? 'lineTo' : 'moveTo'](cx - 80 + Math.cos(a) * r, cy + Math.sin(a) * r); } ctx.closePath(); }, '#B98BEE');
   if (u > 23.8 && u < 28.8) sceneAuctions(ctx, u);
@@ -255,7 +255,7 @@ function sceneWho(ctx, u) {
 // ------------------------------------------------------------ S5 services as an editing timeline (RTL)   u 48..56
 const LAYERS = [ // name, bar start, bar end (0 = right edge of the time area), colour, atlas ids
   ['الهوية البصرية', 0.00, 0.42, '#F7C22E', [0, 7, 2, 10, 13, 8, 1]], ['الموشن جرافيك', 0.12, 0.72, '#7C6BFF', [70, 71, 69, 74, 75, 73, 72]],
-  ['تحريك الشعارات', 0.30, 0.62, '#19C2A0', [82, 80, 83, 81]], ['مونتاج وريلز', 0.42, 0.92, '#FF5A4E', [84, 86, 87, 88, 85, 95, 96]],
+  ['تحريك الشعارات', 0.30, 0.62, '#19C2A0', [80, 83, 81]], ['مونتاج وريلز', 0.42, 0.92, '#FF5A4E', [84, 86, 87, 88, 85, 95, 96]],
   ['الرسم التوضيحي', 0.56, 0.86, '#FF8FC0', [62, 64, 65, 67, 63, 66]], ['الذكاء الاصطناعي', 0.70, 1.00, '#39B6FF', []]];
 function sceneTimeline(ctx, u) {
   fill(ctx, C.navy);
