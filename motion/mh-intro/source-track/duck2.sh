@@ -1,0 +1,4 @@
+cd /tmp/claude-0/s/489978637933/scratchpad/proj
+# music dips briefly under each effect; its low end dips a little more under the impacts, so kicks and hits don't pile up
+ffmpeg -v error -y -i mhsound/audio/music_full.wav -i mhsound/audio/sfx.wav -filter_complex "[1:a]aresample=48000,volume=0dB,asplit=2[k1][k2];[0:a]aresample=48000,volume=-3dB,asplit=2[a][b];[a]lowpass=f=160:p=2,lowpass=f=160:p=2[lo];[b]highpass=f=160:p=2,highpass=f=160:p=2[hi];[lo][k1]sidechaincompress=threshold=0.08:ratio=2:attack=6:release=120[l];[hi][k2]sidechaincompress=threshold=0.05:ratio=2.2:attack=6:release=150[h];[l][h]amix=inputs=2:normalize=0[o]" -map "[o]" -c:a pcm_s24le mhsound/audio/music.wav
+node /root/.claude/plugins/synced/771a282c-ff9d-81c0-8000-08bb0c33437b_247fc9d0-6e0b-452b-ae73-cced2268a7c4/d92346f7-5140-4ddb-b284-a3b42995e5b0/skills/motion-reel/scripts/mix.mjs mhsound --music-db 0 --sfx-db ${1:-2} --no-mux
