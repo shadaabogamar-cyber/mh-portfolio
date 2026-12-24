@@ -1,0 +1,39 @@
+// ===== S04 · 13.14–15.36 · INK · the drop: the pen tool flies one long curve through the frame. On every beat it sets an anchor, the handles spring open and a new object shoots out of the tip. Ends on Claude =====
+(function () {
+    newComp("S04_Beat"); var B = [13.14, 13.62, 14.10, 14.58, 15.06], CY = 1140, i, j, k, L = [];
+    iris("Paper", 540, 1090, 15.36, "PAPER", { s0: 0, d: 0.26 });
+    var A = [[120, 1420], [665, 1190], [480, 930], [300, 1190], [850, 1520]], In = [[0, 0], [-10, 230], [150, 0], [0, -170], [-300, 60]], Ou = [[270, 50], [8, -170], [-110, 0], [0, 210], [0, 0]];
+    // equal steps along the curve: the pen tip and the trimmed line share them
+    function bz(a, b, c, d, t) { var u = 1 - t; return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d; }
+    var raw = [], len = [0], cut = [0]; for (i = 0; i < 4; i++) { for (j = (i ? 1 : 0); j <= 60; j++) raw.push([bz(A[i][0], A[i][0] + Ou[i][0], A[i + 1][0] + In[i + 1][0], A[i + 1][0], j / 60), bz(A[i][1], A[i][1] + Ou[i][1], A[i + 1][1] + In[i + 1][1], A[i + 1][1], j / 60)]); cut.push(raw.length - 1); }
+    for (i = 1; i < raw.length; i++) len.push(len[i - 1] + Math.sqrt(Math.pow(raw[i][0] - raw[i - 1][0], 2) + Math.pow(raw[i][1] - raw[i - 1][1], 2))); var TOT = len[len.length - 1], tab = [], N = 90; j = 1; for (k = 0; k <= N; k++) { while (j < len.length - 1 && len[j] < TOT * k / N) j++; var q = (TOT * k / N - len[j - 1]) / (len[j] - len[j - 1]); tab.push([raw[j - 1][0] + (raw[j][0] - raw[j - 1][0]) * q, raw[j - 1][1] + (raw[j][1] - raw[j - 1][1]) * q]); }
+    var O = nul("EL_PenCtrl", CAM); slider(O, "Draw", 0); slider(O, "Hop", 0); slider(O, "End", 0); span(O, 13.1, 15.4); EZ.stroke = [0.55, 0, 0.45, 1]; var uk = [[13.14, 0.02]]; for (k = 1; k < 5; k++) uk.push([B[k - 1] + 0.08, k == 1 ? 0.03 : len[cut[k - 1]] / TOT, "linr"], [B[k], len[cut[k]] / TOT, "stroke"]); kf(SL(O, "Draw"), uk);
+    var hk = [[13.60, 0]]; for (k = 1; k < 5; k++) hk.push([B[k], 0, "hold"], [B[k] + 0.12, 1, "out"], [B[k] + 0.36, 0, "soft"]); kf(SL(O, "Hop"), hk); kf(SL(O, "End"), [[15.06, 0], [15.25, 1, "soft"]]);
+    var ctl = 'var o = thisComp.layer("EL_PenCtrl"), u = o.effect("Draw")(1).value, h = o.effect("Hop")(1).value, e = o.effect("End")(1).value;', ln = shp("EL_PenPath", { items: [{ type: "path", v: A, i: In, o: Ou }], trim: 1, stroke: "LIME", sw: 11, pos: [0, 0], t0: 13.14, t1: 15.34 }); pTrimE(ln).expression = ctl + " u * 100;"; undraw(ln, 15.08, 0.24);
+    // anchors with their handles
+    for (i = 0; i < 5; i++) {
+        var a = [In[i][0] * 0.62, In[i][1] * 0.62], b = [Ou[i][0] * 0.62, Ou[i][1] * 0.62]; if (!i) a = [-b[0] * 0.3, -b[1] * 0.3]; if (i == 4) b = [-a[0] * 0.3, -a[1] * 0.3];
+        var an = shp("EL_Anchor" + i, { groups: [{ name: "square", type: "rect", size: [34, 34], round: 4, fill: "WHITE" }, { name: "ends", items: [{ type: "ell", size: [24, 24], at: a }, { type: "ell", size: [24, 24], at: b }], fill: "SKY" }, { name: "handles", items: [poly([a, b])], stroke: "SKY", sw: 5 }], pos: A[i], t0: B[i], t1: 15.3 });
+        for (j = 2; j < 4; j++) { kf(pGScale(an, j), [[B[i], [0, 0]], [B[i] + 0.26, [100, 100], "back"]]); kf(pGRot(an, j), [[B[i], -70], [B[i] + 0.30, 0, "out"]]); } kf(SC(an), [[B[i], [0, 0]], [B[i] + 0.10, [130, 130], "out"], [B[i] + 0.24, [100, 100], "settle"], [15.06, [100, 100], "hold"], [15.24, [0, 0], "inn"]]);
+    }
+    // what flies out of the tip: [object, width, home, beat, turn, depth]
+    var P = [["swatch", 400, [818, 905], 2, 140, -60], ["letter", 430, [575, 1655], 2, 100, 40], ["cube", 430, [170, 900], 3, -120, 40], ["torus", 400, [265, 1640], 3, -100, 40]];
+    for (i = 0; i < P.length; i++) {
+        var p = P[i], t = B[p[3]], l = obj(p[0], { t0: t, t1: 15.36, w: p[1], pos: p[2], sync: 1 }), s = SC(l).value[0], f = A[p[3]], g = i % 2 ? 1 : -1; L.push([l, p[5]]);
+        kf(PX(l), [[t, f[0]], [t + 0.36, p[2][0], "out"]]); kf(PY(l), [[t, f[1]], [t + 0.36, p[2][1], "out"]]); kf(SC(l), [[t, [0, 0]], [t + 0.20, [s * 1.18, s * 1.18], "out"], [t + 0.40, [s, s], "settle"]]); kf(RO(l), [[t, p[4]], [t + 0.42, 0, "out"]]);
+        PX(l).expression = ctl + " (value + Math.sin(time * 2.2 + " + i + ") * 8) * (1 - e) + 540 * e;"; PY(l).expression = ctl + " (value - h * " + 46 + ") * (1 - e) + 1090 * e;"; SC(l).expression = ctl + " var k = (1 + h * 0.08) * (1 - e); [value[0] * k, value[1] * k, 100];"; RO(l).expression = ctl + " value + h * " + 14 * g + ";";
+    }
+    // the pen: its tip never leaves the end of the line
+    var pen = obj("pen", { t0: 13.12, t1: 15.36, w: 690, pos: A[0], sync: 1 }), ps = SC(pen).value[0]; AN(pen).setValue([500, 826]); var tb = "var T = ["; for (k = 0; k <= N; k++) tb += "[" + tab[k][0].toFixed(1) + "," + tab[k][1].toFixed(1) + "],"; tb = tb.slice(0, -1) + "], x = Math.max(0, Math.min(" + N + ", u * " + N + ")), n = Math.min(" + (N - 1) + ", Math.floor(x)), r = x - n, P = [T[n][0] + (T[n + 1][0] - T[n][0]) * r, T[n][1] + (T[n + 1][1] - T[n][1]) * r];";
+    PX(pen).expression = ctl + tb + " P[0] * (1 - e) + 540 * e;"; PY(pen).expression = ctl + tb + " P[1] * (1 - e) + 1090 * e;"; kf(SC(pen), [[13.62, [ps, ps]], [14.10, [ps * 0.84, ps * 0.84], "stroke"]]); kf(RO(pen), [[13.14, 40], [13.62, 26, "stroke"], [14.10, 70, "stroke"], [14.58, -20, "stroke"], [15.06, -8, "stroke"]]); SC(pen).expression = ctl + " var k = 1 - e; [value[0] * k * (1 + h * 0.05), value[1] * k * (1 - h * 0.04), 100];";
+    // Claude is the first thing out of the pen: the line is drawn around it, and on the last beat it grows into the whole frame
+    var bu = obj("mark", { t0: B[1], t1: 15.38, w: 960, pos: [482, 1185], sync: 1 }), bs = SC(bu).value[0], bq = bs * 0.47; kf(SC(bu), [[B[1], [0, 0]], [B[1] + 0.20, [bq * 1.16, bq * 1.16], "out"], [B[1] + 0.40, [bq, bq], "settle"], [15.06, [bq, bq], "hold"], [15.12, [bq * 0.86, bq * 0.86], "soft"], [15.34, [bs, bs], "back"]]);
+    kf(PX(bu), [[B[1], A[1][0]], [B[1] + 0.36, 482, "out"], [15.06, 482, "hold"], [15.30, 540, "soft"]]); kf(PY(bu), [[B[1], A[1][1]], [B[1] + 0.36, 1185, "out"], [15.06, 1185, "hold"], [15.30, 1090, "soft"]]); kf(RO(bu), [[B[1], -120], [B[1] + 0.42, 0, "out"]]); RO(bu).expression = ctl + " value + h * 16;";
+    var h = centerLine([{ s: "خلّ", font: "L", t: 13.16 }, { s: "كل", t: 13.36 }, { s: "شي", t: 13.58 }, { s: "يطير", t: 13.84 }], 330, { size: 92, color: "PAPER", t1: 15.3 }), h2 = centerLine([{ s: "على", font: "S", t: 14.22 }, { k: "iqaa", t: 14.36, maxK: 210 }], 548, { size: 172, color: "LIME", t1: 15.3 }); pull(h2[1], 14.46, 14.98, 210); out(h, 15.12); out(h2, 15.12);
+    // camera: macro on the tip, then it swings with every stroke and backs away until the whole drawing is in the frame
+    var ST = stage3D(540, CY, /^FX_Iris/); for (i = 0; i < L.length; i++) PZ(L[i][0]).setValue(L[i][1]); PZ(pen).setValue(-120); PZ(bu).setValue(-130);
+    var CK = [[13.14, 120, 1400, 185, 380, 1440], [13.62, 665, 1190, 134, 560, 1290, "stroke"], [14.10, 480, 930, 114, 470, 1010, "stroke"], [14.58, 540, CY, 101, 540, CY, "stroke"], [15.06, 540, CY, 97, 540, CY, "linr"], [15.34, 540, CY, 100, 540, CY, "soft"]], kx = [], ky = [], kz = [];
+    for (i = 0; i < CK.length; i++) { var c = CK[i], z = c[3] / 100; kx.push([c[0], c[4] + (540 - c[1]) * z, c[6]]); ky.push([c[0], c[5] + (CY - c[2]) * z, c[6]]); kz.push([c[0], [c[3], c[3], c[3]], c[6]]); } kf(PX(ST), kx); kf(PY(ST), ky); kf(SC(ST), kz);
+    kf(RY(ST), [[13.14, 30], [13.62, -20, "stroke"], [14.10, 18, "stroke"], [14.58, -13, "stroke"], [15.06, 8, "stroke"], [15.34, 0, "soft"]]); kf(RO(ST), [[13.14, 9], [13.62, -4, "stroke"], [14.10, 4, "stroke"], [14.58, -3, "stroke"], [15.06, 0, "stroke"]]); kf(RX(ST), [[13.14, -16], [14.10, 0, "soft"]]);
+    SCN.push({ comp: C, t0: 13.14, t1: 15.36, rig: true, drift: false });
+})();
