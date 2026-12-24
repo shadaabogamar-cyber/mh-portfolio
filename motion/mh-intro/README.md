@@ -1,0 +1,6 @@
+# MH Intro
+
+`MH-Intro-16x9.mp4`: 44 ث، 1920×1080، 60 فريماً، ‎-14 LUFS.
+
+`source/` فيلم مكتوب بالكود لمهارة `motion-reel` (كل فريم دالة في الزمن). النصوص والألوان والتوقيت في `film.js`، والموسيقى في `audio/score.py`.
+لإعادة الرندر: استخرج فريمات المقاطع أولاً بـ `sh motion/mh-intro/source/extract_clips.sh` من جذر المستودع، ثم شغّل `score.py` و`sfx.mjs` و`render.mjs` و`mix.mjs`.
