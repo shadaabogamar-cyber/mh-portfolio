@@ -423,46 +423,27 @@ function arcLine(ctx, s, y, f, size, col, u, u0, step, bend) {
   }
 }
 const STREAK = [[-46, 3, 0.62, 0.2], [-22, 2, 0.75, 0.05], [-8, 6, 1.0, 0.0], [10, 3, 0.8, 0.14], [22, 7, 0.95, 0.08], [44, 3, 0.55, 0.25]]; // x, width, length, delay
+const NAME = true;
 function sceneEnding(ctx, u) {
-  const up = keyed(u, [[70.98, 0], [71.75, 1, E.outCubic]]);
-  if (up < 1) { fill(ctx, C.gold); const d = seg(u, 70.6, 71, E.inQuad); if (d > 0) disc(ctx, cx, lerp(-60, H + 45, d), 40, C.navy); }
-  S(ctx, () => { if (up < 1) { const R = lerp(2600, 1900, up); ctx.beginPath(); ctx.arc(cx, H + R + 30 - (H + 330) * up, R, 0, 7); ctx.clip(); } fill(ctx, C.navy);
-    const lift = 88 * seg(u, 73.95, 74.75, E.bezier(0.6, 0, 0.15, 1)), CY = 388 - lift;
-    const y = keyed(u, [[71.0, H + 330], [72.05, CY - 40, E.outCubic], [73.3, CY, E.inOutSine]]), sc = keyed(u, [[71.0, 0.62], [72.05, 1.07, E.outCubic], [73.3, 1, E.inOutSine]]) * (1 + 0.0016 * Math.max(0, u - 74));
-    const bend = keyed(u, [[71, 0.00078], [72.1, 0.00042, E.outCubic], [73.1, -0.00005, E.inOutSine], [73.8, 0, E.inOutSine]]), k0 = 0.74;
+  fill(ctx, C.gold); const z = 0.45, h = 1.62 * H * keyed(u, [[z, 0], [z + 0.92, 1, E.bezier(0.4, 0.1, 0.7, 0.9)]]); if (h <= 0) return;
+  S(ctx, () => { ctx.beginPath(); ctx.ellipse(cx, H, 0.656 * W, h, 0, 0, 7); ctx.clip(); fill(ctx, C.navy); // same dome as the reference: fixed width, growing height
+    const CY = NAME ? 440 : 540, k0 = NAME ? 0.74 : 1.0;
+    const y = keyed(u, [[z - 0.02, H + 330], [z + 1.02, CY - 52, E.bezier(0.3, 0.1, 0.25, 1)], [z + 2.0, CY, E.inOutSine]]), sc = keyed(u, [[z - 0.02, 0.5], [z + 1.02, 1.08, E.bezier(0.3, 0.1, 0.25, 1)], [z + 2.0, 1, E.inOutSine]]);
+    const bend = keyed(u, [[z + 0.1, -0.00085], [z + 0.85, 0.00042, E.inOutSine], [z + 1.55, -0.00005, E.inOutSine], [z + 2.1, 0, E.inOutSine]]);
     S(ctx, () => { ctx.translate(cx, y); ctx.scale(sc, sc);
-      // speed lines hang from the mark and are reeled back in as it slows
-      STREAK.forEach(([x, w, len, d]) => { const top = 205 + 190 * E.inCubic(prog(u, 72.1 + d, 73.1 + d)), L = 1000 * len * (1 - E.inOutCubic(prog(u, 71.75 + d, 73.0 + d))); if (L > 4 && u < 73.3) { rrect(ctx, x - w / 2, top, w, L, w / 2); ctx.fillStyle = C.gold; ctx.fill(); } });
-      S(ctx, () => { ctx.scale(k0, k0); ctx.translate(-LC[0], -LC[1]);
-        ctx.fillStyle = C.gold; ctx.fill(SUB[0].p);
-        RUN.forEach((n, i) => scaled(ctx, SUB[n], springU(u, 71.9 + i * 0.07, { stiffness: 340, damping: 18 }), C.navy)); // the film strip opens frame by frame
-        scaled(ctx, SUB[5], springU(u, 72.7, { stiffness: 300, damping: 20 }), C.navy);
-        const beat = [74, 76, 78, 80].reduce((m, b) => m + (u >= b ? 0.2 * Math.exp(-(u - b) * 3.2) * Math.cos((u - b) * 5) : 0), 0);
-        scaled(ctx, SUB[6], springU(u, 73.3, SPRING.bouncy) * (1 + beat), C.gold, -1.6 * (1 - springU(u, 73.3, SPRING.snappy)));
-        const sh = prog(u, 77.7, 78.8); if (sh > 0 && sh < 1) S(ctx, () => { ctx.clip(logo, 'evenodd'); const x = lerp(740, -180, E.inOutSine(sh)); ctx.fillStyle = C.cream; ctx.beginPath(); ctx.moveTo(x, -20); ctx.lineTo(x + 80, -20); ctx.lineTo(x - 70, 580); ctx.lineTo(x - 150, 580); ctx.closePath(); ctx.fill(); });
-      });
-      arcLine(ctx, 'محمد حمدان', 330, F9(128), 128, C.white, u, 71.2, 0.09, bend);
-      arcLine(ctx, 'Mohammed Hamdan', 404, F7(56), 56, C.white, u, 71.25, 0.06, bend);
+      [[-44, 2.5, 760, 380, 0.42], [-26, 2.5, 700, 300, 0.36], [-4, 2.5, 900, 0, 0.0], [8, 5, 1000, 20, 0.05], [22, 6, 980, 330, 0.4], [36, 5, 820, 40, 0.16]].forEach(([x, w, len, low, d]) => { const top = 205 + low * (1 - E.outCubic(prog(u, z + 0.35, z + 1.15))) + 130 * E.inCubic(prog(u, z + 1.0 + d * 0.6, z + 1.65 + d * 0.6)), L = len * (1 - E.inOutSine(prog(u, z + 0.75 + d, z + 1.55 + d * 0.6))); if (L > 4) { rrect(ctx, x - w / 2, top, w, L, w / 2); ctx.fillStyle = C.gold; ctx.fill(); } });
+      S(ctx, () => { ctx.scale(k0, k0); ctx.translate(-LC[0], -LC[1]); ctx.fillStyle = C.gold; ctx.fill(logo, 'evenodd'); });
+      if (NAME) { arcLine(ctx, 'محمد حمدان', 330, F9(128), 128, C.white, u, z - 0.12, 0.095, bend); arcLine(ctx, 'Mohammed Hamdan', 404, F7(56), 56, C.white, u, z - 0.12, 0.064, bend); }
     });
-    // second accent: twin slashes cut through under the mark, the tagline lands behind them
-    [[0, 9, 0], [34, 5, 0.12]].forEach(([dy, w, d]) => { const q = prog(u, 74.0 + d, 75.0 + d), a = E.inOutCubic(clamp(q * 1.5)), b = E.inOutCubic(clamp(q * 1.5 - 0.5)); if (q > 0 && q < 1) { const X = (t) => lerp(-120, W + 120, t), Y = (t) => 960 + dy - 420 * t; ctx.strokeStyle = C.gold; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(X(b), Y(b)); ctx.lineTo(X(a), Y(a)); ctx.stroke(); } });
-    S(ctx, () => { ctx.translate(cx, 0); arcLine(ctx, 'شريك النمو الرقمي · من غزة إلى العالم', 812, F7(52), 52, C.gold, u, 74.3, 0.04, keyed(u, [[74.3, 0.0002], [75.8, 0, E.outCubic]])); });
-    const f = F7(46), items = [['wa', '+972 59 962 2582', 76], ['ig', '@mohammed_sh_hamdan', 76.35]], ws = items.map(([, t]) => width(ctx, t, f) + 144), tot = ws[0] + ws[1] + 36; let x = cx - tot / 2;
-    items.forEach(([ic, t, b], i) => { const k = springU(u, b - 0.1, { stiffness: 230, damping: 20 }), w0 = ws[i], w = lerp(96, w0, k), mx = x + w0 / 2; x += w0 + 36; if (k <= 0) return;
-      at(ctx, mx, 930, Math.min(1, k * 3), Math.min(1, k * 3), () => { rrect(ctx, -w / 2, -48, w, 96, 48); ctx.fillStyle = C.cream; ctx.fill(); icon(ctx, ic, -w / 2 + 48, 0, 37); S(ctx, () => { ctx.beginPath(); ctx.rect(-w / 2 + 96, -48, Math.max(0, w - 112), 96); ctx.clip(); T(ctx, t, -w / 2 + 104, 16, f, C.navy, 'left'); }); }); });
   });
 }
 
 // ------------------------------------------------------------ sound: every accent
-const HITS = [...[
-  [70.95, 'dot lands', 'thud+pop', { pitch: 'D5' }], [71.45, 'hill and mark rise', 'whoosh', { len: 0.7, from: 300, to: 4200 }], [72, 'mark peaks', 'impact'], [72.15, 'streaks', 'whoosh', { len: 0.5, from: 5000, to: 900, gain: 0.18 }],
-  ...[0, 1, 2, 3, 4, 5].map((i) => [+(71.95 + i * 0.14).toFixed(2), 'letters ' + i, 'tick', { gain: 0.25 }]), [73.2, 'mark settles', 'thud', { gain: 0.25 }], [73.4, 'play', 'pop+bell', { pitch: 'A5' }],
-  [74.3, 'slash', 'whoosh', { len: 0.4, from: 900, to: 5200 }], [74.5, 'tagline', 'type', { n: 12, len: 0.6, gain: 0.3 }], [76, 'whatsapp', 'pop', { pitch: 'F5' }], [76.35, 'instagram', 'pop', { pitch: 'A5' }],
-  [78, 'shine', 'bell', { pitch: 'D6', gain: 0.2 }], [80, 'end', 'impact', { gain: 0.6 }], [80, 'play beats', 'bell', { pitch: 'D6' }]].map(([b, ...r]) => [+(b + SH).toFixed(2), ...r])];
+const HITS = [[0.35, 'dome rises', 'whoosh', { len: 0.6, from: 260, to: 4200 }], [1.47, 'mark peaks', 'impact', { gain: 0.8 }], [1.5, 'streaks reel in', 'whoosh', { len: 0.45, from: 5200, to: 900, gain: 0.2 }], ...(NAME ? [0.7, 0.9, 1.1, 1.3].map((b, i) => [b, 'letters ' + i, 'tick', { gain: 0.22 }]) : []), [2.45, 'mark settles', 'thud+bell', { pitch: 'D5', gain: 0.4 }]];
 
 M.film({
-  fonts: [F9(100), F7(60)], images: { atlas: 'assets/atlas.jpg' }, hits: HITS.filter((h) => h[0] > 0.1 && h[0] < 13), shutter: 0.55,
-  samples: (t) => { const v = t / SPB - SH; return v < 72 ? 20 : v > 82 ? 1 : 8; },
+  fonts: [F9(100), F7(60)], images: { atlas: 'assets/atlas.jpg' }, hits: HITS, shutter: 0.55,
+  samples: (t) => (t < 1.4 ? 20 : 1),
   async init(ctx, I) {
     IM = I; mosaic = makeMosaic(W, H, I.atlas, logo);
     const ids = ORDER.filter((i) => i !== 83);
@@ -476,7 +457,7 @@ M.film({
     for (let i = 0; i < 12; i++) { const u = 8.2 + i * 0.72, c = camera(u + 0.9), ax = c.x + (hash01(i, 31) - 0.5) * 70, ay = c.y - 25 + (hash01(i, 32) - 0.5) * 60;
       const b = all.filter((q) => !used.has(q + '')).sort((p, q) => Math.hypot(p[0] * CELL - ax, p[1] * CELL - ay) - Math.hypot(q[0] * CELL - ax, q[1] * CELL - ay))[0]; used.add(b + ''); cells.push([b[0], b[1], u, 2.6, 9 + 8 * hash01(i, 33)]); }
   },
-  draw(ctx, u) { sceneEnding(ctx, u - SH);
+  draw(ctx, u) { sceneEnding(ctx, u);
   },
 }).then(() => { // clips load on demand, so seek waits for the frames this instant needs
   const seek = window.seek;
