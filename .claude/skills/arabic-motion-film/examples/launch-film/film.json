@@ -1,0 +1,158 @@
+{
+ "dur": 43.5,
+ "fps": 60,
+ "backgrounds": [
+  [
+   "BLUE",
+   0,
+   2.66
+  ],
+  [
+   "PAPER",
+   2.66,
+   13.14
+  ],
+  [
+   "INK",
+   13.14,
+   15.36
+  ],
+  [
+   "PAPER",
+   15.36,
+   18.36
+  ],
+  [
+   "BLUE",
+   18.36,
+   20.72
+  ],
+  [
+   "INK",
+   20.72,
+   26.62
+  ],
+  [
+   "PAPER",
+   26.62,
+   30.16
+  ],
+  [
+   "INK",
+   30.16,
+   30.94
+  ],
+  [
+   "GREY",
+   30.94,
+   33.16
+  ],
+  [
+   "PAPER",
+   33.16,
+   36.12
+  ],
+  [
+   "BLUE",
+   36.12,
+   37.78
+  ],
+  [
+   "INK",
+   37.78,
+   39.94
+  ],
+  [
+   "PAPER",
+   39.94,
+   43.42
+  ],
+  [
+   "BLUE",
+   43.42,
+   99
+  ]
+ ],
+ "fonts": {
+  "B": "thmanyahsans-Bold",
+  "L": "thmanyahsans-Light",
+  "S": "thmanyahserifdisplay-Bold",
+  "K": "thmanyahsans-Black",
+  "E": "thmanyahsans-Bold"
+ },
+ "kashida_font": "../03_Design_Assets/fonts/thmanyah_serif_display_Bold.otf",
+ "kashida": {
+  "intibah": "انتبـه",
+  "claude": "كلـود",
+  "musammim": "مصمّـم",
+  "iqaa": "الإيقـاع",
+  "yunaffith": "وينفّـذ",
+  "hawiyya": "هويـة",
+  "wajiha": "واجهـة",
+  "blender": "بلنـدر",
+  "effects": "إفكتـس",
+  "tariqa": "الطريقـة",
+  "tasmim": "تصميمـه",
+  "haraka": "وحركتـه",
+  "montage": "ومونتاجـه",
+  "biclaude": "بكلـود",
+  "wadih": "واضـح",
+  "murattaba": "مرتبـة",
+  "anta": "أنـت",
+  "skill": "بالسكيـل",
+  "khas": "بالخـاص"
+ },
+ "palette": {
+  "INK": "0B0B0D",
+  "PAPER": "F4F4F0",
+  "BLUE": "2340FF",
+  "LIME": "D4FF2E",
+  "SKY": "8EA0FF",
+  "TERRA": "D97757"
+ },
+ "outlines": {
+  "unwan": [
+   "عنوان",
+   "K"
+  ],
+  "ibdai": [
+   "إبداعي",
+   "K"
+  ],
+  "opus": [
+   "OPUS",
+   "K"
+  ],
+  "five": [
+   "5",
+   "K"
+  ],
+  "six": [
+   "6",
+   "K"
+  ],
+  "n5": [
+   "5.6",
+   "K"
+  ],
+  "letter": [
+   "ع",
+   "K"
+  ]
+ },
+ "kashida3d": {
+  "ibdai_k": [
+   "إبـداعي",
+   "K",
+   150
+  ]
+ },
+ "wire": "unwan",
+ "font_files": {
+  "B": "../03_Design_Assets/fonts/thmanyah-sans-bold.otf",
+  "L": "../03_Design_Assets/fonts/thmanyah-sans-light.otf",
+  "S": "../03_Design_Assets/fonts/thmanyah_serif_display_Bold.otf",
+  "K": "../03_Design_Assets/fonts/thmanyah-sans-black.otf",
+  "E": "../03_Design_Assets/fonts/thmanyah-sans-bold.otf"
+ }
+}

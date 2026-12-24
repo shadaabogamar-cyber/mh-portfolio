@@ -1,0 +1,11 @@
+// ===== S14 · 37.78–39.96 · INK · the skill card: the pieces of the film fly in from both sides and disappear into it =====
+(function () {
+    newComp("S14_Skill"); enter(37.78, 1, 420); var CY = 1130, i, HR = nul("EL_SkillRig", CAM); span(HR, 37.78, 39.96); kf(PY(HR), [[38.52, 0], [38.78, -130, "whip"]]);
+    disc("BLUE", 760, 1080, 1240, 92, { t0: 37.78, t1: 39.98, vx: -120 });
+    var T = [38.98, 39.18, 39.38, 39.58], c = obj("card", { t0: 37.8, t1: 39.98, w: 1060, pos: [540, CY], sync: 1 }), s = SC(c).value[0], ck = [[38.02, [s * 1.3, s * 1.3]], [38.44, [s, s], "out"]]; for (i = 0; i < 4; i++) ck.push([T[i] - 0.02, [s * (1 + i * 0.02), s * (1 + i * 0.02)], "soft"], [T[i] + 0.06, [s * (1.08 + i * 0.02), s * (1.08 + i * 0.02)], "out"]); ck.push([39.80, [s * 1.06, s * 1.06], "soft"]); kf(SC(c), ck); kf(PX(c), [[38.0, 1500], [38.40, 540, "out"]]); kf(RO(c), [[38.0, 34], [38.46, -4, "out"], [39.7, 5, "linr"]]);
+    var P = [["mark", 1, 860], ["torus", -1, 1560], ["letter", 1, 1500], ["pen", -1, 760]]; for (i = 0; i < 4; i++) { var o = obj(P[i][0], { t0: T[i] - 0.62, t1: T[i], w: 760, pos: [540, CY], sync: 1 }), z = SC(o).value[0], x0 = 540 + P[i][1] * 860, y0 = P[i][2]; kf(PX(o), [[T[i] - 0.62, x0], [T[i] - 0.28, 540 + P[i][1] * 330, "out"], [T[i], 540, "inn"]]); kf(PY(o), [[T[i] - 0.62, y0], [T[i] - 0.28, CY + (y0 - CY) * 0.55, "soft"], [T[i], CY, "inn"]]); kf(SC(o), [[T[i] - 0.62, [z, z]], [T[i] - 0.28, [z * 0.8, z * 0.8], "soft"], [T[i], [z * 0.12, z * 0.12], "inn"]]); kf(RO(o), [[T[i] - 0.62, P[i][1] * 50], [T[i], P[i][1] * -40, "linr"]]); }
+    var h = centerLine([{ s: "وإذا", font: "L", t: 37.86 }, { s: "ودّك", t: 37.98 }], 340, { size: 92, color: "PAPER", t1: 39.0 }), h2 = centerLine([{ k: "skill", t: 38.14, maxK: 230 }], 545, { size: 200, color: "LIME", t1: 39.98, parent: HR }); kf(pK(h2[0]), [[38.18, 0], [38.50, 230, "soft"], [38.60, 230, "hold"], [38.90, 0, "whip"]]); out(h, 38.52, 0.1);
+    centerLine([{ s: "اللي", font: "L", t: 38.62 }, { s: "سوينا", t: 38.78 }, { s: "فيه", font: "L", t: 39.08 }, { s: "هالفيديو", t: 39.28 }], 570, { size: 84, color: "PAPER", t1: 39.98 });
+    leave(39.96, -1, "PAPER");
+    SCN.push({ comp: C, t0: 37.78, t1: 39.96, drift: false });
+})();
