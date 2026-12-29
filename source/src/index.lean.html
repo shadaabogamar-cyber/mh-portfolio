@@ -714,6 +714,8 @@ footer.ft .paynote{margin-top:10px;font-size:13px}
 /* replay sits in the free bottom corner, so it does not cover the name on the end card (Dec 29) */
 .rplay{top:auto;left:auto;bottom:14px;inset-inline-end:14px;transform:none;width:56px;height:56px}.rplay:hover{transform:scale(1.08)}
 @media (max-width:640px){.rplay{width:40px;height:40px;bottom:10px;inset-inline-end:10px}.rplay svg{width:18px;height:18px}.reel.ended .snd,.reel.ended .rdots{display:none}}
+/* work cards lean toward the mouse (Dec 29) */
+.pj.tl3{transition:transform .12s linear,border-color .25s,box-shadow .25s;box-shadow:0 22px 50px #000a,0 0 26px #ffc93c26}
 </style>
 <script>/* Microsoft Clarity analytics (Dec 20, user): only on the live site */
 if(location.hostname==="mohammedshhamdan.netlify.app"){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zw6nyo5thg");}
@@ -1564,6 +1566,14 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e
  var b=document.getElementById('dlpdf');
  if(b)b.addEventListener('click',function(){if(window.I18N&&window.I18N.lang()==='en'){window.print();return}var l=document.createElement('a');l.href='cv.pdf';l.download='Mohammed-Hamdan-CV.pdf';document.body.appendChild(l);l.click();setTimeout(function(){l.remove()},1500)});
 })();
+</script>
+<script>
+/* work cards lean toward the mouse (Dec 29) */
+(function(){var box=document.getElementById('pjs'),cur;if(!box||!matchMedia('(hover:hover) and (pointer:fine) and (min-width:701px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+function rst(){if(cur){cur.style.transform='';cur.classList.remove('tl3');cur=null}}
+box.addEventListener('pointermove',function(e){var c=e.target.closest&&e.target.closest('.pj');if(c!==cur)rst();if(!c)return;cur=c;var w=c.offsetWidth,h=c.offsetHeight,r=c.getBoundingClientRect(),x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(w/2))),y=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(h/2))),m=w>500?4.5:8;
+c.classList.add('tl3');c.style.transform='perspective(900px) translateY(-5px) rotateX('+(-y*m).toFixed(2)+'deg) rotateY('+(x*m).toFixed(2)+'deg)'});
+box.addEventListener('pointerleave',rst)})();
 </script>
 </body>
 </html>
