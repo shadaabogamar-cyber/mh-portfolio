@@ -114,12 +114,17 @@ for b in range(bars):
     if calm:
         for i in range(8): add(mus, tek(), t0 + i * .25, .06 + .03 * (t0 - Tf + i * .25), .2 * (-1) ** i, .3)
 # effects: file, time of its loudest moment
+SONG = os.environ.get('MUSIC')  # with a sung track the effects step back: no pops, softer hits, applause only at the end
+SOFT = dict(pop=0, hit=.55, whoosh_a=.8, whoosh_b=.8, shimmer=1.0, big=.7, riser=.6, applause=.75, door=.9) if SONG else {}
 def load(n):
     r, x = wavfile.read(f'{here}/sfx/{n}.wav'); x = x / (2**31 if x.dtype == np.int32 else 2**15 if x.dtype == np.int16 else 1.0); x = x if x.ndim > 1 else np.stack([x, x], 1)
     if r != SR: x = np.stack([np.interp(np.arange(0, len(x), r / SR), np.arange(len(x)), x[:, c]) for c in (0, 1)], 1)
     m = np.abs(x).max(1); return x / m.max(), int(np.argmax(m)) / SR
 F = {n: load(n) for n in 'whoosh_a whoosh_b hit shimmer pop riser big door firework_1 firework_2 firework_3 applause'.split()}
-def cue(n, t, g, send=0.0, align=True): x, pk = F[n]; add(sfx, x, t - (pk if align else 0), g, 0, send)
+def cue(n, t, g, send=0.0, align=True):
+    x, pk = F[n]; g *= SOFT.get(n, 1)
+    if not g or (SONG and n == 'applause' and t < fin - .1): return
+    add(sfx, x, t - (pk if align else 0), g, 0, send)
 def chime(t, base, g=.1):
     for i, m in enumerate([0, 4, 7, 12]): add(sfx, bell(base + m), t + i * .0625, g, -.4 + i * .27, .7)
 cue('hit', 1.6, .4); cue('shimmer', 1.75, .3, .3); chime(1.5, 69); cue('hit', 3.6, .35); cue('pop', 3.8, .3); cue('pop', 4.2, .25)
@@ -132,12 +137,14 @@ for k in range(9): cue(f'firework_{k % 3 + 1}', fin + .55 + k * .95, .3, .15)
 # room, ducking, master
 n = int(1.7 * SR); ir = np.stack([np.random.default_rng(s).normal(size=n) for s in (1, 2)], 1) * np.exp(-np.arange(n) / SR * 4.2)[:, None]; ir = filt(filt(ir, 5500, 'low'), 250, 'high'); ir /= np.sqrt((ir**2).sum(0))
 rv = np.stack([fftconvolve(wet[:, c], ir[:, c])[:len(wet)] for c in (0, 1)], 1) * .55
-if os.environ.get('MUSIC'):  # use a supplied track in place of the score; effects stay in sync
-    import subprocess
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-stream_loop', '-1', '-i', os.environ['MUSIC'], '-t', str(T), '-af', 'loudnorm=I=-16', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], stdout=subprocess.PIPE, check=True).stdout
-    mus[:] = 0; rv[:] = 0; y = np.frombuffer(raw, np.float32).reshape(-1, 2)[:N]; mus[:len(y)] = y
 env = np.abs(sfx).max(1); env = sosfilt(butter(1, 5, 'low', fs=SR, output='sos'), env); duck = 1 / (1 + 1.3 * np.clip(env, 0, 1))
 x = (mus * 1.15 + rv) * duck[:, None] + sfx * .85; x = filt(x, 32, 'high')[:N]; hi = filt(x, 5000, 'high'); x = x + .55 * filt(x, 1500, 'high') + .8 * hi
-x = np.tanh(x * 1.25 / np.percentile(np.abs(x), 99.7) * .62) ; t = np.arange(N) / SR; x *= (np.clip(t / .05, 0, 1) * np.clip((T - t) / 1.4, 0, 1))[:, None]
+x = np.tanh(x * 1.25 / np.percentile(np.abs(x), 99.7) * .62) ; t = np.arange(N) / SR
+if SONG:  # supplied track, kept clean: level, light ducking under the effects, long fade
+    import subprocess
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-stream_loop', '-1', '-ss', os.environ.get('MUSIC_START', '0'), '-i', SONG, '-t', str(T), '-af', 'loudnorm=I=-16:TP=-2:LRA=11', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], stdout=subprocess.PIPE, check=True).stdout
+    y = np.zeros((N, 2)); z = np.frombuffer(raw, np.float32).reshape(-1, 2)[:N]; y[:len(z)] = z
+    d = 1 / (1 + .7 * np.clip(env[:N], 0, 1)); x = y * d[:, None] * np.clip((T - t) / 3, 0, 1)[:, None] + filt(sfx[:N], 40, 'high') * .5; x /= max(1, np.abs(x).max())
+x *= (np.clip(t / .05, 0, 1) * np.clip((T - t) / 1.4, 0, 1))[:, None]
 wavfile.write(f'{here}/out/raw.wav', SR, (x * .9 * 32767).astype(np.int16))
 os.system(f'ffmpeg -v error -y -i "{here}/out/raw.wav" -af "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=192000,alimiter=limit=0.46:level=false,aresample=48000" "{here}/out/sound.wav"')
