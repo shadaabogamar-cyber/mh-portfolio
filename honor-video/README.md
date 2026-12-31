@@ -9,8 +9,13 @@
 - `teacher` / `principal`، `wallTitle`، `finale`
 - `colors`: السجادة والعناوين واللوحات
 
+الشعار: استبدل `logo.png` (أو احذفه لفيديو بدون شعار).
+
 ## البناء
     ./build.sh                          # الفيديو كامل ← out/final.mp4
+    SHAPE=vertical ./build.sh           # نسخة طولية 1080×1920 ← out/final-vertical.mp4
+    MUSIC=/path/song.mp3 ./build.sh     # موسيقى من عندك (بحقوقها)، والمؤثرات تبقى متزامنة
+    SKIP_RENDER=1 ./build.sh            # تغيير الصوت أو الشعار فقط، بدون رندر
     node render.mjs stills 5,17,61 out/stills 1920   # لقطات سريعة للمراجعة
 
 الرندر يعيد استخدام الأجزاء الجاهزة إذا توقف، ويبدأ من جديد إذا تغيّر المحتوى أو الكود.
