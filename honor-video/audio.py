@@ -117,4 +117,4 @@ env = np.abs(sfx).max(1); env = sosfilt(butter(1, 5, 'low', fs=SR, output='sos')
 x = (mus * 1.15 + rv) * duck[:, None] + sfx * .85; x = filt(x, 32, 'high')[:N]; hi = filt(x, 5000, 'high'); x = x + .55 * filt(x, 1500, 'high') + .8 * hi
 x = np.tanh(x * 1.25 / np.percentile(np.abs(x), 99.7) * .62) ; t = np.arange(N) / SR; x *= (np.clip(t / .05, 0, 1) * np.clip((T - t) / 1.4, 0, 1))[:, None]
 wavfile.write(f'{here}/out/raw.wav', SR, (x * .9 * 32767).astype(np.int16))
-os.system(f'ffmpeg -v error -y -i "{here}/out/raw.wav" -af "loudnorm=I=-14:TP=-1.2:LRA=9,aresample=48000" "{here}/out/sound.wav"')
+os.system(f'ffmpeg -v error -y -i "{here}/out/raw.wav" -af "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=192000,alimiter=limit=0.66:level=false,aresample=48000" "{here}/out/sound.wav"')
